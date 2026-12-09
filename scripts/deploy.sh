@@ -87,3 +87,10 @@ curl -s "http://localhost:$PROD_PORT/healthz"
 echo
 echo "==> Container aktif:"
 docker ps --filter "name=campus-room" --format 'table {{.Names}}\t{{.Image}}\t{{.Ports}}\t{{.Status}}'
+
+echo "==> Pembersihan disk: hapus image tidak terpakai (lebih dari 24 jam)"
+docker image prune -af --filter "until=24h"
+echo "==> Image yang tersisa di server:"
+docker images
+echo "==> Penggunaan disk:"
+df -h /
